@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cambio Navidad</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Fondo navideño */
+
+body {
+    background-color: #000;
+    background-image: url("https://xatimg.com/image/LaeY7Du4D5gA.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Logotipo de Cambio */
+
+.logo {
+    position: absolute;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16vw !important;
+    max-width: 350px !important;
+    height: auto !important;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Nieve animada */
+
+.nieve {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.copo {
+    position: absolute;
+    top: -15px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 3px #ffffff80;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    0% {
+        transform: translate(0, -15px);
+    }
+
+    50% {
+        transform: translate(25px, 50vh);
+    }
+
+    100% {
+        transform: translate(-15px, 105vh);
+    }
+}
+
+/* Luces navideñas */
+
+.luces {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.foco {
+    position: absolute;
+    width: 7px;
+    height: 11px;
+    border-radius: 45% 45% 50% 50%;
+    background: var(--color);
+    box-shadow:
+        0 0 5px var(--color),
+        0 0 12px var(--color),
+        0 0 20px var(--color);
+    animation: parpadear ease-in-out infinite;
+}
+
+@keyframes parpadear {
+    0%, 100% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<img
+    class="logo"
+    src="https://xatimg.com/image/uWUgK84CuBo7.png"
+    alt="Cambio"
+>
+
+<div class="nieve" id="nieve"></div>
+<div class="luces" id="luces"></div>
+
+<script>
+
+/* Generar nieve */
+
+const cantidad = 160;
+const nieve = document.getElementById("nieve");
+
+for (let i = 0; i < cantidad; i++) {
+
+    const copo = document.createElement("div");
+
+    copo.className = "copo";
+
+    const tamaño = Math.random() * 4 + 1;
+
+    copo.style.width = tamaño + "px";
+    copo.style.height = tamaño + "px";
+
+    copo.style.left = Math.random() * 100 + "%";
+
+    copo.style.opacity = Math.random() * 0.65 + 0.2;
+
+    copo.style.animationDuration =
+        (Math.random() * 25 + 20) + "s";
+
+    copo.style.animationDelay =
+        -(Math.random() * 45) + "s";
+
+    nieve.appendChild(copo);
+}
+
+/* Generar luces navideñas */
+
+const luces = document.getElementById("luces");
+
+const colores = [
+    "#ff3030",
+    "#32ff55",
+    "#ffdf40",
+    "#3595ff",
+    "#ff70c5",
+    "#ffffff"
+];
+
+function crearFoco(x, y, rotacion, indice) {
+
+    const foco = document.createElement("div");
+
+    foco.className = "foco";
+
+    foco.style.left = x + "px";
+    foco.style.top = y + "px";
+
+    foco.style.transform =
+        `translate(-50%, -50%) rotate(${rotacion}deg)`;
+
+    foco.style.setProperty(
+        "--color",
+        colores[indice % colores.length]
+    );
+
+    foco.style.animationDuration =
+        (Math.random() * 2 + 2) + "s";
+
+    foco.style.animationDelay =
+        -(Math.random() * 4) + "s";
+
+    luces.appendChild(foco);
+}
+
+function generarLuces() {
+
+    luces.innerHTML = "";
+
+    const ancho = window.innerWidth;
+    const alto = window.innerHeight;
+    const separacion = 38;
+    const margen = 9;
+
+    let indice = 0;
+
+    /* Borde superior e inferior */
+
+    for (
+        let x = separacion / 2;
+        x < ancho - margen;
+        x += separacion
+    ) {
+
+        crearFoco(x, margen, 0, indice++);
+        crearFoco(x, alto - margen, 180, indice++);
+    }
+
+    /* Bordes izquierdo y derecho */
+
+    for (
+        let y = separacion;
+        y < alto - separacion / 2;
+        y += separacion
+    ) {
+
+        crearFoco(margen, y, -90, indice++);
+        crearFoco(ancho - margen, y, 90, indice++);
+    }
+}
+
+generarLuces();
+
+window.addEventListener("resize", generarLuces);
+
+</script>
+
+</body>
+</html>
